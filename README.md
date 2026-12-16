@@ -1,8 +1,45 @@
-# youtube代替サイト
-頻繁に更新するのは静的デプロイ用の[https://github.com/ajgpw/youtube.git](https://github.com/ajgpw/youtube.git)
-です
+# しあTube セルフホスト版
 
-## siatubeの展開方法
-npm install
+Vue クライアントと Express API を 1 台で動かせます。クライアントは初期設定で同じホストの `/api` に接続します。
 
+## 起動
+
+Node.js 22.12 以上と npm 11 以上を使用してください。Linux と macOS では yt-dlp の実行に Python 3.10 以上も必要です。
+
+```sh
+git clone --branch main https://github.com/siawaseoktest/siatube.git
+cd siatube
+npm ci
 npm start
+```
+
+[http://127.0.0.1:3000](http://127.0.0.1:3000) を開きます。`npm ci` はクライアントの依存関係のインストールとビルドも行います。yt-dlp は GitHub Releases から指定バージョンを取得し、SHA-256 を照合してから `bin/` に保存します。
+
+## 設定
+
+環境変数をシェルで指定します。
+
+| 変数 | 初期値 | 用途 |
+| --- | --- | --- |
+| HOST | 127.0.0.1 | 待ち受けアドレス |
+| PORT | 3000 | HTTP ポート |
+| YT_DLP_PATH | 同梱のインストーラーで取得 | 別途用意した yt-dlp の実行パス。利用時は npm ci と npm start の両方で指定 |
+| YOUTUBE_EDUCATION_PARAMS | 空 | 教育用埋め込みの公開クエリ。ブラウザに渡るので秘密情報は指定しないでください |
+
+LAN から利用する場合は `HOST=0.0.0.0 npm start` で全インターフェースに待ち受けます。認証機能はありません。アクセス範囲を制限し、インターネットに公開する場合はリバースプロキシ側で HTTPS、認証、リクエスト数の制限を設定してください。
+
+## 外部通信と再生
+
+- 検索、動画情報、チャンネル、プレイリスト、コメントはサーバーから YouTube に、検索候補は Google に問い合わせます。急上昇データは [公開 JSON](https://github.com/ajgpw/youtubedata) をサーバーで取得して 10 分間キャッシュします。
+- 通常再生は YouTube の埋め込みと IFrame API を使用します。教育用パラメータを指定した場合は YouTube Education を使用します。埋め込み内では Google のサービスや広告への通信が発生することがあります。
+- タイプ２はサーバーで yt-dlp を実行し、ブラウザから配信元の動画・字幕を取得します。配信元の制限、サーバーとブラウザの送信元 IP の違い、ブラウザの対応形式によっては再生できません。
+- サムネイルはブラウザから YouTube に直接取得を試みます。設定画面のリクエストプロキシは初期状態で無効です。有効にすると API の URL や検索語などが指定先に渡ります。
+- 専用の認証基盤、分散ワーカー、共有 Cookie、アクセスカウンター、外部 HTML による自動更新は使用しません。
+
+## 更新と開発
+
+`git pull --ff-only` と `npm ci` を実行して再起動します。クライアントだけの変更は `npm run build` で反映できます。開発時は標準ポートで起動した API と併せて `npm run dev --prefix client` を実行します。
+
+`npm test` で自動テストを実行できます。起動確認には `GET /health` を使用してください。旧版の `/exec` リダイレクトは残していますが、ストリームなどの JSON 形式は新版クライアント向けに変更されています。
+
+ライセンスは [ルート](LICENSE) と [サーバー](server/LICENSE) を参照してください。

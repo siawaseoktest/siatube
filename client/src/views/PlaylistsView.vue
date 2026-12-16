@@ -18,10 +18,6 @@
       </transition>
 
       <div v-if="loading" class="loading-msg">読み込み中...</div>
-      <div v-else-if="error" class="error-msg">
-        <p>プレイリストの取得に失敗しました</p>
-        <button class="btn-retry" @click="load">再取得</button>
-      </div>
       <div v-else-if="playlists.length === 0" class="empty-msg">プレイリストがありません</div>
 
       <div class="playlists-grid">
@@ -67,8 +63,8 @@
           <div class="detail-sidebar">
             <div class="sidebar-content">
               <div class="detail-thumb">
-                <img v-if="selected.items && selected.items[0] && selected.items[0].thumbnailBinary" 
-                     :src="arrayBufferToDataUrl(selected.items[0].thumbnailBinary)" />
+                <img v-if="selected.items?.[0]?.thumbnail"
+                     :src="selected.items[0].thumbnail" />
                 <div v-else class="detail-placeholder">{{ selected.name.charAt(0) }}</div>
               </div>
               
@@ -94,7 +90,7 @@
                 <div class="index-number">{{ index + 1 }}</div>
                 
                 <div class="item-thumb-wrapper" @click="playVideoDirect(item.id)">
-                  <img v-if="item.thumbnailBinary" :src="arrayBufferToDataUrl(item.thumbnailBinary)" class="item-thumb" />
+                  <img v-if="item.thumbnail" :src="item.thumbnail" class="item-thumb" />
                   <div v-else class="item-thumb-placeholder"></div>
                 </div>
 
@@ -123,13 +119,12 @@
 </template>
 
 <script setup>
-import { ref, onMounted, computed } from 'vue';
-import { getPlaylists, createPlaylist as createPl, deletePlaylist as deletePl, getPlaylistById, removeVideoFromPlaylist } from '@/utils/playlistManager';
+import { ref, onMounted } from 'vue';
+import { getPlaylists, createPlaylist as createPl, deletePlaylist as deletePl, getPlaylistById, removeVideoFromPlaylist } from '@/services/storage/playlistManager.js';
 import { useRouter } from 'vue-router';
 
 const playlists = ref([]);
 const loading = ref(true);
-const error = ref(false);
 const creating = ref(false);
 const newName = ref('');
 const selected = ref(null);
@@ -138,15 +133,8 @@ const router = useRouter();
 
 const load = async () => {
   loading.value = true;
-  error.value = false;
-  try {
-    playlists.value = await getPlaylists();
-  } catch (e) {
-    console.error(e);
-    error.value = true;
-  } finally {
-    loading.value = false;
-  }
+  playlists.value = await getPlaylists();
+  loading.value = false;
 };
 
 onMounted(load);
@@ -200,15 +188,6 @@ const removeFromPlaylist = async (plId, videoId) => {
   } catch (e) { console.error(e); }
 };
 
-function arrayBufferToDataUrl(buf) {
-  if (!buf) return null;
-  try {
-    const bytes = new Uint8Array(buf);
-    let binary = '';
-    for (let i=0;i<bytes.length;i++) binary += String.fromCharCode(bytes[i]);
-    return 'data:image/jpeg;base64,' + btoa(binary);
-  } catch (e) { return null; }
-}
 </script>
 
 <style scoped>
@@ -272,27 +251,6 @@ function arrayBufferToDataUrl(buf) {
   color: var(--text-secondary);
   font-size: 1rem;
   padding: 40px 0;
-}
-
-.error-msg {
-  text-align: center;
-  color: var(--text-secondary);
-  font-size: 1rem;
-  padding: 40px 0;
-}
-
-.error-msg p {
-  margin: 0 0 16px 0;
-}
-
-.btn-retry {
-  background: var(--accent-color);
-  color: black;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 4px;
-  cursor: pointer;
-  font-weight: 600;
 }
 
 .playlist-card {

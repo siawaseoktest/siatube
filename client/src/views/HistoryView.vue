@@ -28,7 +28,7 @@
       >
         <div class="thumbnail-wrapper">
           <img
-            :src="video.thumbnail || 'https://via.placeholder.com/320x180?text=No+Image'"
+            :src="video.thumbnail || 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs='"
             :alt="video.title"
             class="thumbnail"
             @error="onImageError"
@@ -60,7 +60,7 @@
 <script setup>
 import { ref, onMounted, computed, inject } from 'vue';
 import { useRouter } from 'vue-router';
-import { getHistoryVideos, removeVideoFromHistory, clearHistory } from "@/utils/historyManager";
+import { getHistoryVideos, removeVideoFromHistory, clearHistory } from "@/services/storage/historyManager.js";
 
 const router = useRouter();
 const videos = ref([]);
@@ -85,7 +85,6 @@ const loadHistory = async () => {
     console.log('[HistoryView] Starting loadHistory...');
     loading.value = true;
     videos.value = await getHistoryVideos();
-    console.log('[HistoryView] Loaded videos:', videos.value);
   } catch (error) {
     console.error('[HistoryView] Failed to load history:', error);
     console.error('[HistoryView] Error stack:', error.stack);
@@ -124,7 +123,7 @@ const watchVideo = (videoId) => {
 };
 
 const onImageError = (event) => {
-  event.target.src = 'https://via.placeholder.com/320x180?text=No+Image';
+  event.target.src = 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
 };
 
 onMounted(() => {

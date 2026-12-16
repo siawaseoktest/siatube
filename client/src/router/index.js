@@ -1,15 +1,13 @@
-// router/index.js
 import { createRouter, createWebHistory } from "vue-router";
 import HomeView from "@/views/HomeView.vue";
 import VideoPlayer from "@/views/VideoPlayer.vue";
 import SearchView from "@/views/SearchView.vue";
 import ChannelView from "@/views/ChannelView.vue";
-import Playlist from "@/components/Playlist.vue";
+import Playlist from "@/components/playlist/Playlist.vue";
 import SubscriptionsView from "@/views/SubscriptionsView.vue";
 import PlaylistsView from "@/views/PlaylistsView.vue";
 import HistoryView from "@/views/HistoryView.vue";
 import SettingsView from "@/views/SettingsView.vue";
-import '@/css.css'
 
 const routes = [
   {

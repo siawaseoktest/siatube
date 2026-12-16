@@ -1,28 +1,23 @@
 {
   "name": "siatube",
-  "version": "1.2.1",
-  "type": "module",
-  "engines": {
-    "node": ">=20.0.0",
-    "npm": ">=11.0.0"
-  },
+  "version": "2.2.8",
+  "description": "Self-hosted SiaTube",
   "scripts": {
     "start": "node server/index.js",
-    "install:yt-dlp": "node install-yt-dlp.js",
-    "postinstall": "npm run install:yt-dlp && npm install --prefix client && npm run build --prefix client"
+    "build": "npm run build --prefix client",
+    "postinstall": "node install-yt-dlp.js && npm ci --prefix client && npm run build",
+    "test": "node --test server/*/*.test.js test/*.test.js client/test/*.test.mjs"
   },
+  "keywords": [],
+  "type": "module",
   "dependencies": {
-    "express": "^4.18.2",
-    "node-fetch": "^3.3.1",
-    "youtubei.js": "^14.0.0",
-    "ytpl": "github:Victiniiiii/ytpl",
-    "@distube/ytdl-core": "^4.16.12",
-    "@ffmpeg/ffmpeg": "^0.12.10",
-    "@ffmpeg/util": "^0.12.0",
-    "hls.js": "^1.5.1",
-    "cookie-parser": "^1.4.6"
+    "express": "^5.2.1",
+    "lru-cache": "^11.5.1",
+    "node-fetch": "^3.3.2",
+    "undici": "^7.28.0",
+    "youtubei.js": "^17.0.1"
   },
-  "devDependencies": {
-    "concurrently": "^7.6.0"
+  "engines": {
+    "node": ">=22.12"
   }
 }

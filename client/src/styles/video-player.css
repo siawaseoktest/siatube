@@ -1,0 +1,591 @@
+.extended_title {
+  margin-left: 10px;
+  color: var(--text-secondary);
+}
+.add-playlist-btn {
+  display: flex;
+  padding: 6px 11px;
+  background: var(--download-button);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+#mainvideo-likeCount {
+  font-size: 14px;
+  padding: 4px 11px;
+  background: var(--download-button);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  display: flex;
+}
+
+.dropdown-ending {
+  display: inline-block;
+  font-size: 1rem;
+  margin-block-start: 0px;
+  margin-block-end: 0px;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+  display: inline-block;
+  margin-top: -1rem;
+  margin-bottom: -0.5rem;
+  margin-left: 1rem;
+}
+
+.custom-dropdown {
+  position: relative;
+  background: var(--bg-secondary);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  width: max-content;
+  font-size: 0.9rem;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.custom-dropdown-label {
+  white-space: nowrap;
+}
+
+.re-actername {
+  margin-bottom: 3px;
+  font-size: 0.8rem;
+}
+
+.custom-dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 0.25rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  min-width: 100%;
+  white-space: nowrap;
+  max-width: max-content;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.custom-dropdown-item {
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.custom-dropdown-item:hover {
+  background-color: var(--hover-bg);
+}
+
+.one-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 180px;
+}
+
+p {
+  margin-block-start: 1em;
+  margin-block-end: 0.8em;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+  unicode-bidi: isolate;
+}
+.channel-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.channel-controls {
+  margin-left: auto; /* push to the right */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subscribe-btn {
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.subscribe-btn.subscribed {
+  background: var(--accent-color);
+  color: var(--on-accent);
+  border-color: rgba(0, 0, 0, 0.05);
+}
+
+.page-link {
+  text-decoration: none;
+}
+.channel-icon-link {
+  flex-shrink: 0;
+  display: block;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.channel-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
+
+.channel-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.channel-name {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.channel-name:hover,
+.channel-name:focus {
+  text-decoration: underline;
+}
+
+.subscriber-count {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin: 2px 0 0 0;
+  white-space: nowrap;
+}
+.video-info p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0 0 4px 0;
+  line-height: 1.4;
+  font-weight: 400;
+}
+.video-description {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+  margin-top: 12px;
+  margin-bottom: 15px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.description-preview {
+  max-height: 120px;
+  overflow: hidden;
+  margin: 0 0 0.4em 0;
+}
+.description-full {
+  margin: 0;
+}
+.description-toggle {
+  display: inline-block;
+  color: var(--accent-color);
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  user-select: none;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  margin-top: 4px;
+}
+
+.page-container {
+  display: flex;
+  gap: 24px;
+  padding: 16px;
+  flex-wrap: wrap;
+}
+
+.main-video-wrapper {
+  overflow: visible;
+  border-radius: 12px;
+}
+
+/* Paint titles and related videos above the player's decorative glow. */
+.main-content > :not(.main-video-wrapper),
+.related-section {
+  position: relative;
+}
+
+.watch-loading-state,
+.watch-error-state {
+  align-self: flex-start;
+}
+
+.loading-video-details {
+  padding-top: 18px;
+}
+
+.watch-skeleton {
+  display: block;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  animation: watch-skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+.loading-title-line {
+  width: min(72%, 620px);
+  height: 22px;
+}
+
+.loading-channel-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.loading-channel-avatar {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 50%;
+}
+
+.loading-channel-name {
+  width: min(180px, 30%);
+}
+
+.loading-action {
+  width: 92px;
+  height: 36px;
+  margin-left: auto;
+}
+
+.loading-description-line {
+  width: 88%;
+  margin-top: 20px;
+}
+
+.video-error-player {
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 10px;
+  padding: 24px;
+  border-radius: 12px;
+  color: #fff;
+  background: #000;
+  text-align: center;
+}
+
+.video-error-player p {
+  max-width: 560px;
+  margin: 0;
+}
+
+.video-error-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 2px solid rgb(255 255 255 / 0.72);
+  border-radius: 50%;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.loading-related {
+  display: grid;
+  gap: 14px;
+}
+
+.loading-related-row {
+  display: flex;
+  gap: 12px;
+}
+
+.loading-related-thumb {
+  width: 168px;
+  height: 94.5px;
+  flex: 0 0 168px;
+  border-radius: 8px;
+}
+
+.loading-related-copy {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding-top: 5px;
+}
+
+.loading-related-copy .short {
+  width: 68%;
+}
+
+@keyframes watch-skeleton-pulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+.main-content {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.video-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 8px 0;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.video-meta {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.related-section {
+  width: 360px;
+  flex-shrink: 0;
+}
+
+.related-title {
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.related-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.related-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+
+.thumb-wrapper {
+  position: relative;
+  width: 168px;
+  height: 94.5px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+}
+
+/* バッジ（動画時間・ライブ） */
+.duration-badge {
+  line-height: 1.3;
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--on-accent);
+  padding: 2px 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 2px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 10;
+}
+.badge-live {
+  background: var(--danger);
+}
+.video-info {
+  flex: 1;
+}
+
+.video-title-related {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.video-metadata {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.dot {
+  margin: 0 4px;
+}
+
+.error-msg {
+  color: red;
+  font-size: 1rem;
+  margin-top: 1rem;
+}
+
+.loading-msg {
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.reload-btn {
+  padding: 10px 24px;
+  background: var(--text-secondary);
+  color: var(--on-accent);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1.1em;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: background 0.2s, color 0.2s;
+}
+.reload-btn:hover {
+  background: var(--text-secondary-hover);
+  color: var(--on-accent);
+}
+
+/* 自動再生フィルタ通知 */
+.autoplay-notification {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  padding: 16px 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 1000;
+  animation: slideIn 0.3s ease-out;
+  max-width: 400px;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.notification-text {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+.notification-close {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.notification-close:hover {
+  color: var(--text-primary);
+}
+
+@media (max-width: 999px) {
+  .page-container {
+    flex-direction: column;
+  }
+
+  .related-section {
+    width: 100%;
+    margin-top: 32px;
+  }
+
+  .related-item {
+    gap: 10px;
+  }
+
+  .thumb-wrapper {
+    width: 140px;
+    height: 78.75px; /* 16:9 */
+  }
+
+  .video-title {
+    font-size: 1.25rem;
+  }
+
+  .video-title-related {
+    font-size: 0.9rem;
+  }
+
+  .video-metadata {
+    font-size: 0.8rem;
+  }
+
+  .duration-badge {
+    font-size: 0.65rem;
+    padding: 1px 2px;
+  }
+
+  .loading-related-thumb {
+    width: 140px;
+    height: 78.75px;
+    flex-basis: 140px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .watch-skeleton {
+    animation: none;
+  }
+}
+
+@media (max-width: 789px) {
+  .yt-watch-page { padding: 12px; gap: 16px; }
+  .yt-watch-page .channel-info { flex-wrap: wrap; }
+  .yt-watch-page .channel-text { flex: 1; }
+  .yt-watch-page .channel-controls { width: 100%; margin-left: 0; flex-wrap: wrap; }
+  .yt-watch-page .channel-controls button { min-height: 44px; }
+  .yt-watch-page .video-title { overflow-wrap: anywhere; }
+  .yt-watch-page .video-info { min-width: 0; }
+}

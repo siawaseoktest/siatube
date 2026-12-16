@@ -16,41 +16,108 @@
       </div>
 
       <!-- コンテンツ -->
-      <div class="settings-modal-content">
-        <!-- API エンドポイント設定 -->
-        <section class="settings-section">
-          <h3>API エンドポイント設定</h3>
 
-          <!-- API モード選択 -->
-          <div class="mode-group">
-            <label><input type="radio" :checked="mode === 'existing'" @change="handleModeChange('existing')" />デフォルト</label>
+      <div class="settings-modal-content">
+
+
+        <!-- リクエストプロキシ -->
+        <section class="settings-section">
+          <h3>リクエストプロキシ</h3>
+          <label :for="requestProxyInputId" class="proxy-url-label">
+            プロキシURL:
+            <input
+              :id="requestProxyInputId"
+              type="url"
+              class="proxy-url-input"
+              :value="requestProxyUrl"
+              placeholder="https://proxy.example.com/"
+              autocomplete="off"
+              spellcheck="false"
+              :aria-invalid="requestProxyUrlError ? 'true' : 'false'"
+              :aria-describedby="requestProxyUrlError
+                ? `${requestProxyHelpId} ${requestProxyErrorId}`
+                : requestProxyHelpId"
+              @input="handleRequestProxyUrlChange($event.target.value)"
+              @change="handleRequestProxyUrlCommit($event.target.value)"
+              @keydown.enter="$event.target.blur()"
+            />
+          </label>
+          <small :id="requestProxyHelpId" class="proxy-url-help">
+            API通信がプロキシ経由になります。<br>空欄の場合はプロキシされません。
+          </small>
+          <small
+            v-if="requestProxyUrlError"
+            :id="requestProxyErrorId"
+            class="setting-error"
+            role="alert"
+          >
+            {{ requestProxyUrlError }}
+          </small>
+          <button
+            type="button"
+            class="proxy-jsonp-toggle"
+            :class="{ 'is-active': requestProxyJsonpEnabled }"
+            :aria-pressed="requestProxyJsonpEnabled ? 'true' : 'false'"
+            aria-label="JSONPを有効にする"
+            @click="handleRequestProxyJsonpToggle"
+          >
+            <span class="proxy-jsonp-indicator" aria-hidden="true">
+              {{ requestProxyJsonpEnabled ? "✓" : "" }}
+            </span>
+            <span>JSONPを有効にする</span>
+          </button>
+          <small v-if="requestProxyJsonpEnabled" class="proxy-jsonp-help">
+            JSONPが必要な場合に使用します。信頼できるプロキシのみ設定してください。
+          </small>
+          <div
+            v-if="requestProxyCheckStatus === 'checking'"
+            class="proxy-check-status proxy-check-status-checking"
+            role="status"
+            aria-live="polite"
+          >
+            <span class="proxy-check-spinner" aria-hidden="true"></span>
+            <span>{{ requestProxyJsonpEnabled
+              ? "JSONPプロキシを確認しています…"
+              : "プロキシを確認しています…" }}</span>
+          </div>
+          <div
+            v-else-if="requestProxyCheckStatus === 'success'"
+            class="proxy-check-status proxy-check-status-success"
+            role="status"
+            aria-live="polite"
+            tabindex="0"
+            :aria-describedby="requestProxyStatusTooltipId"
+          >
+            <span class="proxy-check-icon" aria-hidden="true">✔</span>
+            <strong>プロキシが有効です</strong>
+            <span class="proxy-check-info" aria-hidden="true">ⓘ</span>
+            <span
+              :id="requestProxyStatusTooltipId"
+              class="proxy-check-tooltip"
+              role="tooltip"
+            >
+              {{ requestProxySuccessDescription }}
+            </span>
+          </div>
+          <div
+            v-else-if="requestProxyCheckStatus === 'error'"
+            class="proxy-check-status proxy-check-status-error"
+            role="status"
+            aria-live="polite"
+          >
+            <span class="proxy-check-icon" aria-hidden="true">!</span>
+            <span>{{ requestProxyJsonpEnabled
+              ? "JSONPプロキシを確認できませんでした"
+              : "プロキシを確認できませんでした" }}</span>
+            <button
+              type="button"
+              class="proxy-check-retry"
+              @click="handleRequestProxyRetry"
+            >
+              再確認
+            </button>
           </div>
         </section>
-
-        <!-- カスタムエンドポイント 
-          <section class="settings-section">
-          <h3>カスタムエンドポイント</h3>
-          <ul class="custom-list">
-            <li v-for="(url, i) in customEndpoints" :key="i">
-              <span class="endpoint-text">{{ url }}</span>
-              <button type="button" class="remove-btn" @click="removeEndpoint(i)" aria-label="削除">削除</button>
-            </li>
-            <li v-if="customEndpoints.length === 0">
-              <CustomEndpointsHelp />
-            </li>
-          </ul>
-
-          <div class="add-row">
-            <input
-              type="text"
-              :value="newEndpoint"
-              @input="handleNewEndpointChange($event.target.value)"
-              placeholder="https://siawaseok.duckdns.org/exec"
-            />
-            <button type="button" @click="addEndpoint">追加</button>
-          </div>
-          </section>
-        -->
 
         <!-- デフォルト再生方式 -->
         <section class="settings-section">
@@ -69,7 +136,7 @@
               :checked="defaultPlaybackMode === '2'"
               @change="handlePlaybackModeChange('2')"
             />
-            タイプ２</label
+            タイプ２(ストリームurl)</label
           >
         </section>
 
@@ -91,34 +158,66 @@
           <small>自動、または指定解像度がない場合は自動選択になります</small>
         </section>
 
-        <!-- 短動画フィルタ設定 -->
+        <!-- アンビエントライト -->
         <section class="settings-section">
-          <h3>自動再生フィルタ</h3>
+          <h3>アンビエントライト</h3>
           <label>
             <input
               type="checkbox"
-              :checked="shortVideoFilterEnabled"
-              @change="handleFilterEnabledChange($event.target.checked)"
+              :checked="ambientLightEnabled"
+              @change="handleAmbientLightChange($event.target.checked)"
             />
-            指定時間以下の動画のみ自動再生
+            アンビエントライトを有効にする
           </label>
-          <div v-if="shortVideoFilterEnabled" class="filter-time">
+          <small class="ambient-light-help">
+            動画の色をプレーヤーの周囲に広げます。タイプ２は再生映像に連動します。通常（タイプ１／YouTube 埋め込み）は初期状態でオフです。動画内の再生設定でオンにするたびに「このタブ」の共有許可が必要です。ここでオフにすると共有も終了します。
+          </small>
+        </section>
+
+        <!-- 自動再生設定 -->
+        <section class="settings-section">
+          <h3>自動再生</h3>
+          <div class="autoplay-setting-group">
+            <h4>自動再生モード</h4>
             <label>
-              制限時間（分）:
               <input
-                type="number"
-                :value="shortVideoFilterMinutes"
-                @change="handleFilterMinutesChange(+$event.target.value)"
-                min="1"
-                max="120"
-                step="1"
-              /> </label
-            ><br />
-            <small
-              >{{
-                shortVideoFilterMinutes
-              }}分以下の動画のみが自動再生対象になります</small
-            >
+                type="checkbox"
+                :checked="autoplayEnabled"
+                @change="handleAutoplayChange($event.target.checked)"
+              />
+              自動再生を有効にする
+            </label>
+            <small>動画の再生開始と、終了後の次の動画への移動を自動化します</small>
+          </div>
+
+          <div class="autoplay-setting-group">
+            <h4>自動再生フィルタ</h4>
+            <label>
+              <input
+                type="checkbox"
+                :checked="shortVideoFilterEnabled"
+                @change="handleFilterEnabledChange($event.target.checked)"
+              />
+              指定時間以下の動画のみ自動再生
+            </label>
+            <div v-if="shortVideoFilterEnabled" class="filter-time">
+              <label>
+                制限時間（分）:
+                <input
+                  type="number"
+                  :value="shortVideoFilterMinutes"
+                  @change="handleFilterMinutesChange(+$event.target.value)"
+                  min="1"
+                  max="120"
+                  step="1"
+                /> </label
+              ><br />
+              <small
+                >{{
+                  shortVideoFilterMinutes
+                }}分以下の動画のみが自動再生対象になります</small
+              >
+            </div>
           </div>
         </section>
 
@@ -157,14 +256,6 @@
           <label>
             <input
               type="checkbox"
-              :checked="jsonpOnlyForCustom"
-              @change="handleJsonpOnlyChange($event.target.checked)"
-            />
-            カスタムエンドポイントはJSONPのみを使用（fetchへフォールバックしない）
-          </label>
-          <label>
-            <input
-              type="checkbox"
               :checked="disableTimeouts"
               @change="handleDisableTimeoutsChange($event.target.checked)"
             />
@@ -180,49 +271,77 @@
         -->
       </div>
     </div>
+
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, inject, watch, computed } from "vue";
-import CustomEndpointsHelp from "@/components/CustomEndpointsHelp.vue";
 import {
-  loadCustomEndpoints as rmLoadCustomEndpoints,
-  saveCustomEndpoints as rmSaveCustomEndpoints,
-  loadMode as rmLoadMode,
-  saveMode as rmSaveMode,
-} from "@/services/requestManager";
+  ref,
+  onMounted,
+  onBeforeUnmount,
+  inject,
+  watch,
+  computed,
+  useId,
+} from "vue";
 import {
   loadDefaultPlayback,
   saveDefaultPlayback,
+  loadAutoplay,
+  saveAutoplay,
+  loadAmbientLight,
+  saveAmbientLight,
+  AMBIENT_LIGHT_SETTING_EVENT,
+  AMBIENT_LIGHT_STORAGE_KEY,
   loadShortVideoFilter,
   saveShortVideoFilter,
   loadDisplayMode,
   saveDisplayMode,
   computeIsDarkFromMode,
-  loadCustomEndpointsJsonpOnly,
-  saveCustomEndpointsJsonpOnly,
-  isValidUrl,
   loadDisableTimeouts,
   saveDisableTimeouts,
   loadPreferredQuality,
   savePreferredQuality,
-} from "@/utils/settingsManager";
+} from "@/services/storage/settingsManager.js";
+import {
+  ensureRequestProxyHealth,
+  loadRequestProxy,
+  loadRequestProxyHealth,
+  loadRequestProxyJsonp,
+  normalizeRequestProxyUrl,
+  REQUEST_PROXY_CONFIG_EVENT,
+  REQUEST_PROXY_HEALTH_EVENT,
+  requestProxyTransport,
+  saveRequestProxy,
+  saveRequestProxyJsonp,
+} from "@/services/network/requestProxy.js";
 
 // 設定モーダルの状態
 const settingsModal = inject("settingsModal", {});
+const settingsViewId = useId();
+const requestProxyInputId = `${settingsViewId}-request-proxy-url`;
+const requestProxyHelpId = `${settingsViewId}-request-proxy-help`;
+const requestProxyErrorId = `${settingsViewId}-request-proxy-error`;
+const requestProxyStatusTooltipId = `${settingsViewId}-request-proxy-status-tooltip`;
+const requestProxySuccessDescription =
+  "プロキシを経由して、正しくしあtubeサーバーに接続ができ有効なレスポンスが返って来ました来ました";
 
 // Settings state
-const customEndpoints = ref([]);
-const newEndpoint = ref("");
-const mode = ref("existing");
 const defaultPlaybackMode = ref("1");
+const autoplayEnabled = ref(true);
+const ambientLightEnabled = ref(true);
 const shortVideoFilterEnabled = ref(false);
 const shortVideoFilterMinutes = ref(4);
 const displayMode = ref("device");
-const jsonpOnlyForCustom = ref(false);
 const disableTimeouts = ref(true);
 const preferredQuality = ref("auto");
+const requestProxyUrl = ref("");
+const requestProxyJsonpEnabled = ref(false);
+const requestProxyCheckStatus = ref("idle");
+let checkedRequestProxyUrl = "";
+let checkedRequestProxyTransport = "fetch";
+let requestProxyCheckSequence = 0;
 const preferredQualityOptions = [
   "auto",
   "2160p",
@@ -248,6 +367,13 @@ const STORAGE_KEY = "youtube_settings";
 
 onMounted(() => {
   loadSettings();
+  if (typeof window !== "undefined") {
+    window.addEventListener(REQUEST_PROXY_HEALTH_EVENT, handleRequestProxyHealthEvent);
+    window.addEventListener(REQUEST_PROXY_CONFIG_EVENT, handleRequestProxyConfigEvent);
+    window.addEventListener(AMBIENT_LIGHT_SETTING_EVENT, handleAmbientLightSettingEvent);
+    window.addEventListener("storage", handleAmbientLightStorageEvent);
+  }
+  restoreRequestProxyCheck();
   // apply current display mode to document
   try {
     applyDisplayMode(displayMode.value);
@@ -257,13 +383,13 @@ onMounted(() => {
   // 設定をlocalStorageに保存するwatcher
   watch(
     [
-      customEndpoints,
-      mode,
       defaultPlaybackMode,
+      autoplayEnabled,
+      ambientLightEnabled,
       shortVideoFilterEnabled,
       shortVideoFilterMinutes,
       displayMode,
-      jsonpOnlyForCustom,
+      disableTimeouts,
       preferredQuality,
     ],
     () => {
@@ -291,9 +417,27 @@ const modalIsOpen = computed(() => {
   }
 });
 
+const requestProxyUrlError = computed(() => {
+  if (!requestProxyUrl.value.trim()) return "";
+  try {
+    normalizeRequestProxyUrl(requestProxyUrl.value);
+    return "";
+  } catch {
+    return "http:// または https:// で始まり、認証情報・クエリ・ハッシュを含まないURLを入力してください。この値はまだ適用されていません。";
+  }
+});
+
 // モーダルを開いた時点の状態をバックアップ
 watch(modalIsOpen, (open) => {
-  if (open) saveBackup();
+  if (open) {
+    autoplayEnabled.value = loadAutoplay();
+    ambientLightEnabled.value = loadAmbientLight();
+    const savedProxyUrl = loadRequestProxy().url;
+    requestProxyJsonpEnabled.value = loadRequestProxyJsonp();
+    requestProxyUrl.value = savedProxyUrl;
+    restoreRequestProxyCheck(savedProxyUrl);
+    saveBackup();
+  }
 });
 
 // Watch displayMode so changes from elsewhere also apply immediately
@@ -304,34 +448,28 @@ watch(displayMode, (v) => {
 });
 
 const loadSettings = () => {
+  requestProxyUrl.value = loadRequestProxy().url;
+  requestProxyJsonpEnabled.value = loadRequestProxyJsonp();
+  autoplayEnabled.value = loadAutoplay();
+  ambientLightEnabled.value = loadAmbientLight();
+
   // First try to load from localStorage
   try {
     const savedSettings = loadFromLocalStorage();
     if (savedSettings) {
-      customEndpoints.value = savedSettings.customEndpoints || [];
-      mode.value = savedSettings.mode || "existing";
       defaultPlaybackMode.value = savedSettings.defaultPlaybackMode || "1";
       shortVideoFilterEnabled.value =
         savedSettings.shortVideoFilterEnabled || false;
       shortVideoFilterMinutes.value =
         savedSettings.shortVideoFilterMinutes || 4;
+      saveShortVideoFilter(
+        shortVideoFilterEnabled.value,
+        shortVideoFilterMinutes.value,
+      );
       displayMode.value = savedSettings.displayMode || "device";
       preferredQuality.value = savedSettings.preferredQuality || "auto";
       return;
     }
-  } catch (e) {}
-
-  // Load custom endpoints
-  try {
-    customEndpoints.value = rmLoadCustomEndpoints() || [];
-  } catch (e) {
-    customEndpoints.value = [];
-  }
-
-  // Load mode
-  try {
-    const m = rmLoadMode();
-    if (m) mode.value = m;
   } catch (e) {}
 
   // Load default playback mode
@@ -355,12 +493,6 @@ const loadSettings = () => {
     preferredQuality.value = "auto";
   }
 
-  // JSONPのみ設定の読み込み（カスタムエンドポイント用）
-  try {
-    jsonpOnlyForCustom.value = loadCustomEndpointsJsonpOnly();
-  } catch (e) {
-    jsonpOnlyForCustom.value = false;
-  }
   // タイムアウト無効化設定を読み込み
   try {
     disableTimeouts.value = loadDisableTimeouts();
@@ -371,15 +503,15 @@ const loadSettings = () => {
 
 const saveBackup = () => {
   backupState.value = {
-    customEndpoints: JSON.parse(JSON.stringify(customEndpoints.value)),
-    newEndpoint: newEndpoint.value,
-    mode: mode.value,
     defaultPlaybackMode: defaultPlaybackMode.value,
+    autoplayEnabled: autoplayEnabled.value,
+    ambientLightEnabled: ambientLightEnabled.value,
     shortVideoFilterEnabled: shortVideoFilterEnabled.value,
     shortVideoFilterMinutes: shortVideoFilterMinutes.value,
     displayMode: displayMode.value,
-    jsonpOnlyForCustom: jsonpOnlyForCustom.value,
     preferredQuality: preferredQuality.value,
+    requestProxyUrl: requestProxyUrl.value,
+    requestProxyJsonpEnabled: requestProxyJsonpEnabled.value,
   };
 };
 
@@ -391,16 +523,31 @@ const closeSettings = () => {
 };
 
 // Event handlers
-const handleModeChange = (newMode) => {
-  mode.value = newMode;
-  try {
-    rmSaveMode(newMode);
-  } catch (e) {}
-};
-
 const handlePlaybackModeChange = (newMode) => {
   defaultPlaybackMode.value = newMode;
   saveDefaultPlayback(newMode);
+};
+
+const handleAutoplayChange = (enabled) => {
+  autoplayEnabled.value = !!enabled;
+  saveAutoplay(autoplayEnabled.value);
+};
+
+const handleAmbientLightChange = (enabled) => {
+  ambientLightEnabled.value = !!enabled;
+  saveAmbientLight(ambientLightEnabled.value);
+};
+
+const handleAmbientLightSettingEvent = (event) => {
+  ambientLightEnabled.value = typeof event?.detail?.enabled === "boolean"
+    ? event.detail.enabled
+    : loadAmbientLight();
+};
+
+const handleAmbientLightStorageEvent = (event) => {
+  if (event.key === AMBIENT_LIGHT_STORAGE_KEY || event.key === null) {
+    ambientLightEnabled.value = loadAmbientLight();
+  }
 };
 
 const handleFilterEnabledChange = (enabled) => {
@@ -439,13 +586,6 @@ const handleDisplayModeChange = (newMode) => {
   applyDisplayMode(newMode);
 };
 
-const handleJsonpOnlyChange = (enabled) => {
-  jsonpOnlyForCustom.value = !!enabled;
-  try {
-    saveCustomEndpointsJsonpOnly(!!enabled);
-  } catch (e) {}
-};
-
 const handleDisableTimeoutsChange = (enabled) => {
   disableTimeouts.value = !!enabled;
   try {
@@ -453,48 +593,159 @@ const handleDisableTimeoutsChange = (enabled) => {
   } catch (e) {}
 };
 
-const handleNewEndpointChange = (value) => {
-  newEndpoint.value = value;
-};
-
-const addEndpoint = () => {
-  const v = newEndpoint.value.trim();
-  if (!v) return;
-  if (!isValidUrl(v)) {
-    alert("有効なURLを入力してください。");
-    return;
-  }
-  if (customEndpoints.value.includes(v)) {
-    alert("既に追加されています。");
-    newEndpoint.value = "";
-    return;
-  }
-  customEndpoints.value.push(v);
-  newEndpoint.value = "";
-  rmSaveCustomEndpoints(customEndpoints.value);
-
-  // Automatically switch API mode to "custom" when a custom endpoint is added
+const handleRequestProxyUrlChange = (url) => {
+  requestProxyUrl.value = url;
   try {
-    mode.value = "custom";
-    rmSaveMode("custom");
-  } catch (e) {}
+    const normalizedProxyUrl = saveRequestProxy(url);
+    if (
+      normalizedProxyUrl !== checkedRequestProxyUrl ||
+      currentRequestProxyTransport() !== checkedRequestProxyTransport
+    ) {
+      resetRequestProxyCheck();
+    }
+  } catch {
+    // Keep showing the draft, but continue using the last valid saved URL.
+    resetRequestProxyCheck();
+  }
 };
 
-const removeEndpoint = (index) => {
-  customEndpoints.value.splice(index, 1);
-  rmSaveCustomEndpoints(customEndpoints.value);
+const resetRequestProxyCheck = () => {
+  requestProxyCheckSequence += 1;
+  checkedRequestProxyUrl = "";
+  checkedRequestProxyTransport = "fetch";
+  requestProxyCheckStatus.value = "idle";
 };
+
+const currentRequestProxyTransport = () => requestProxyTransport(
+  requestProxyJsonpEnabled.value,
+);
+
+const currentDraftRequestProxyUrl = () => {
+  try {
+    return normalizeRequestProxyUrl(requestProxyUrl.value);
+  } catch {
+    return null;
+  }
+};
+
+const applyRequestProxyHealthState = (state) => {
+  if (!state || !["checking", "success", "error"].includes(state.status)) return false;
+  if (
+    state.url !== loadRequestProxy().url ||
+    state.url !== currentDraftRequestProxyUrl() ||
+    state.transport !== currentRequestProxyTransport()
+  ) {
+    return false;
+  }
+  checkedRequestProxyUrl = state.url;
+  checkedRequestProxyTransport = state.transport;
+  requestProxyCheckStatus.value = state.status;
+  return true;
+};
+
+const handleRequestProxyHealthEvent = (event) => {
+  applyRequestProxyHealthState(event?.detail);
+};
+
+const handleRequestProxyConfigEvent = () => {
+  const savedJsonpEnabled = loadRequestProxyJsonp();
+  if (savedJsonpEnabled === requestProxyJsonpEnabled.value) return;
+  requestProxyJsonpEnabled.value = savedJsonpEnabled;
+  restoreRequestProxyCheck();
+};
+
+const runRequestProxyCheck = async (
+  proxyUrl,
+  reason = "settings",
+  { force = false } = {},
+) => {
+  resetRequestProxyCheck();
+  const transport = currentRequestProxyTransport();
+  checkedRequestProxyUrl = proxyUrl;
+  checkedRequestProxyTransport = transport;
+  requestProxyCheckStatus.value = "checking";
+
+  const sequence = requestProxyCheckSequence;
+
+  try {
+    const state = await ensureRequestProxyHealth(proxyUrl, {
+      reason,
+      transport,
+      force,
+    });
+    if (sequence !== requestProxyCheckSequence) return;
+    applyRequestProxyHealthState(state);
+  } catch {
+    if (sequence !== requestProxyCheckSequence) return;
+    requestProxyCheckStatus.value = "error";
+  }
+};
+
+const restoreRequestProxyCheck = (proxyUrl = loadRequestProxy().url) => {
+  resetRequestProxyCheck();
+  if (!proxyUrl) return;
+
+  const transport = currentRequestProxyTransport();
+  const cached = loadRequestProxyHealth(proxyUrl, { transport });
+  if (cached) {
+    applyRequestProxyHealthState(cached);
+    return;
+  }
+  runRequestProxyCheck(proxyUrl, "restore");
+};
+
+const handleRequestProxyJsonpToggle = () => {
+  requestProxyJsonpEnabled.value = !requestProxyJsonpEnabled.value;
+  saveRequestProxyJsonp(requestProxyJsonpEnabled.value);
+  restoreRequestProxyCheck();
+};
+
+const handleRequestProxyRetry = () => {
+  const proxyUrl = currentDraftRequestProxyUrl();
+  if (!proxyUrl || proxyUrl !== loadRequestProxy().url) {
+    resetRequestProxyCheck();
+    return;
+  }
+  runRequestProxyCheck(proxyUrl, "manual-retry", { force: true });
+};
+
+const handleRequestProxyUrlCommit = (url) => {
+  requestProxyUrl.value = url;
+  let normalizedProxyUrl;
+  try {
+    normalizedProxyUrl = saveRequestProxy(url);
+  } catch {
+    resetRequestProxyCheck();
+    return;
+  }
+
+  if (!normalizedProxyUrl) {
+    resetRequestProxyCheck();
+    return;
+  }
+
+  runRequestProxyCheck(normalizedProxyUrl, "settings");
+};
+
+onBeforeUnmount(() => {
+  resetRequestProxyCheck();
+  if (typeof window !== "undefined") {
+    window.removeEventListener(REQUEST_PROXY_HEALTH_EVENT, handleRequestProxyHealthEvent);
+    window.removeEventListener(REQUEST_PROXY_CONFIG_EVENT, handleRequestProxyConfigEvent);
+    window.removeEventListener(AMBIENT_LIGHT_SETTING_EVENT, handleAmbientLightSettingEvent);
+    window.removeEventListener("storage", handleAmbientLightStorageEvent);
+  }
+});
 
 // localStorage関連の関数
 const saveToLocalStorage = () => {
   try {
     const settingsData = {
-      customEndpoints: customEndpoints.value,
-      mode: mode.value,
       defaultPlaybackMode: defaultPlaybackMode.value,
+      autoplayEnabled: autoplayEnabled.value,
+      ambientLightEnabled: ambientLightEnabled.value,
       shortVideoFilterEnabled: shortVideoFilterEnabled.value,
       shortVideoFilterMinutes: shortVideoFilterMinutes.value,
-      jsonpOnlyForCustom: jsonpOnlyForCustom.value,
       disableTimeouts: disableTimeouts.value,
       displayMode: displayMode.value,
       preferredQuality: preferredQuality.value,
@@ -509,8 +760,6 @@ const loadFromLocalStorage = () => {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) {
       const data = JSON.parse(stored);
-      if (typeof data.jsonpOnlyForCustom !== "undefined")
-        jsonpOnlyForCustom.value = !!data.jsonpOnlyForCustom;
       if (typeof data.disableTimeouts !== "undefined")
         disableTimeouts.value = !!data.disableTimeouts;
       return data;
@@ -636,6 +885,415 @@ const clearLocalStorage = () => {
   margin: 0 0 12px 0;
   font-size: 1rem;
   color: var(--text-primary);
+}
+
+.autoplay-setting-group {
+  display: grid;
+  gap: 6px;
+}
+
+.autoplay-setting-group + .autoplay-setting-group {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+}
+
+.autoplay-setting-group h4 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.autoplay-setting-group > small {
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.ambient-light-help {
+  display: block;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.settings-section input.proxy-url-input {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 6px;
+  margin-right: 0;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  cursor: text;
+}
+
+.settings-section input.proxy-url-input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.setting-error {
+  display: block;
+  margin-top: 8px;
+  color: var(--danger);
+}
+
+.proxy-jsonp-toggle {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 8px;
+  padding: 3px 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  background: transparent;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.proxy-jsonp-toggle:hover {
+  color: var(--text-primary);
+  background: var(--hover-bg);
+}
+
+.proxy-jsonp-toggle:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.proxy-jsonp-toggle.is-active {
+  color: #17652b;
+  border-color: #17652b;
+  background: transparent;
+}
+
+.proxy-jsonp-indicator {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-size: 9px;
+  line-height: 1;
+}
+
+.proxy-jsonp-help {
+  display: block;
+  margin-top: 4px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.proxy-check-status {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.proxy-check-status-checking {
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border-color: var(--border-color);
+}
+
+.proxy-check-status-success {
+  color: #17652b;
+  background: rgba(42, 138, 42, 0.12);
+  border-color: #17652b;
+  cursor: help;
+}
+
+.proxy-check-status-success:focus-visible {
+  outline: 2px solid #17652b;
+  outline-offset: 2px;
+}
+
+.proxy-check-status-error {
+  color: var(--danger);
+  background: rgba(204, 0, 0, 0.08);
+  border-color: var(--danger);
+}
+
+.proxy-check-retry {
+  flex: 0 0 auto;
+  margin-left: 2px;
+  padding: 3px 7px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.proxy-check-retry:hover {
+  background: rgba(204, 0, 0, 0.08);
+}
+
+.proxy-check-retry:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.proxy-check-icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  color: var(--on-accent);
+  background: #17652b;
+  font-size: 0;
+}
+
+.proxy-check-icon::after {
+  color: var(--on-accent);
+  font-size: 12px;
+  font-weight: 800;
+  content: "✓";
+}
+
+.proxy-check-status-error .proxy-check-icon::after {
+  content: "!";
+}
+
+.proxy-check-status-error .proxy-check-icon {
+  background: var(--danger);
+}
+
+.proxy-check-spinner {
+  box-sizing: border-box;
+  width: 19px;
+  height: 19px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--accent-color);
+  border-radius: 50%;
+  animation: proxyCheckSpin 0.8s linear infinite;
+}
+
+.proxy-check-info {
+  flex: 0 0 auto;
+  margin-left: 2px;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+.proxy-check-tooltip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  box-sizing: border-box;
+  width: min(290px, calc(100vw - 56px));
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: #fff;
+  background: var(--ui-dark);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.55;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+  pointer-events: none;
+}
+
+.proxy-check-status-success:hover .proxy-check-tooltip,
+.proxy-check-status-success:focus .proxy-check-tooltip,
+.proxy-check-status-success:focus-within .proxy-check-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.proxy-url-help {
+  display: block;
+}
+
+.proxy-creation-help {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.proxy-creation-help > p {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+}
+
+.proxy-creation-toggle {
+  padding: 6px 10px;
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
+  color: var(--accent-color);
+  background: transparent;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.proxy-creation-toggle:hover {
+  background: var(--hover-bg);
+}
+
+.proxy-creation-toggle:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.proxy-creation-guide {
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.proxy-guide-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.62);
+}
+
+.proxy-guide-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(900px, 100%);
+  max-height: calc(100vh - 48px);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+.proxy-guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.proxy-guide-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.proxy-creation-guide p {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.proxy-creation-guide a {
+  color: var(--accent-color);
+  overflow-wrap: anywhere;
+}
+
+.proxy-creation-preview {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: min(540px, 60vh);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+}
+
+@media (max-width: 600px) {
+  .proxy-guide-overlay {
+    padding: 10px;
+  }
+
+  .proxy-guide-dialog {
+    max-height: calc(100vh - 20px);
+  }
+
+  .proxy-creation-guide {
+    padding: 14px;
+  }
+}
+
+:global(html.dark-mode) .proxy-check-status-success {
+  color: #91e59e;
+  background: rgba(77, 180, 92, 0.14);
+  border-color: #91e59e;
+}
+
+:global(html.dark-mode) .proxy-jsonp-toggle.is-active {
+  color: #91e59e;
+  border-color: #91e59e;
+  background: transparent;
+}
+
+:global(html.dark-mode) .proxy-check-status-success:focus-visible {
+  outline-color: #91e59e;
+}
+
+:global(html.dark-mode) .proxy-check-status-error {
+  color: var(--danger-weak);
+  background: rgba(255, 102, 102, 0.12);
+  border-color: var(--danger-weak);
+}
+
+@keyframes proxyCheckSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proxy-check-spinner {
+    animation: none;
+  }
+
+  .proxy-check-tooltip {
+    transition: none;
+  }
+}
+
+:global(html.dark-mode) .setting-error {
+  color: var(--danger-weak);
 }
 
 .mode-group label,
@@ -817,4 +1475,19 @@ const clearLocalStorage = () => {
 :deep(html) {
   --sidebar-offset: 250px;
 }
+
+@media (max-width: 789px) {
+  .settings-modal {
+    top: 64px;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: 100vw;
+    box-sizing: border-box;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .settings-modal-content { min-height: 0; }
+  .settings-modal input, .settings-modal select, .settings-modal textarea { min-width: 0; font-size: 16px; }
+  .settings-modal button { min-height: 44px; }
+}
+
 </style>

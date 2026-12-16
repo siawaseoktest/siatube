@@ -1,0 +1,716 @@
+{
+  "estimatedResults": "100",
+  "contents": [
+    {
+      "officialCardViewModel": {
+        "header": {
+          "pageHeaderViewModel": {
+            "title": {
+              "dynamicTextViewModel": {
+                "text": {
+                  "content": "Mrs. GREEN APPLE",
+                  "attachmentRuns": [
+                    {
+                      "element": {
+                        "type": {
+                          "imageType": {
+                            "image": {
+                              "sources": [
+                                {
+                                  "clientResource": {
+                                    "imageName": "AUDIO_BADGE"
+                                  },
+                                  "width": 24,
+                                  "height": 24
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "rendererContext": {
+                  "commandContext": {
+                    "onTap": {
+                      "innertubeCommand": {
+                        "browseEndpoint": {
+                          "browseId": "UCpFgmZm65yOU5X-hmWkWjuw"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "image": {
+              "contentPreviewImageViewModel": {
+                "image": {
+                  "sources": [
+                    {
+                      "url": "https://example.test/avatar.jpg",
+                      "width": 176,
+                      "height": 176
+                    }
+                  ]
+                },
+                "rendererContext": {
+                  "commandContext": {
+                    "onTap": {
+                      "innertubeCommand": {
+                        "browseEndpoint": {
+                          "browseId": "UCpFgmZm65yOU5X-hmWkWjuw"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "metadata": {
+              "contentMetadataViewModel": {
+                "metadataRows": [
+                  {
+                    "metadataParts": [
+                      {
+                        "text": {
+                          "content": "@MrsGREENAPPLE_Official"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "metadataParts": [
+                      {
+                        "text": {
+                          "content": "チャンネル登録者数 679万人"
+                        }
+                      },
+                      {
+                        "text": {
+                          "content": "928 本の動画"
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "rendererContext": {
+                  "commandContext": {
+                    "onTap": {
+                      "innertubeCommand": {
+                        "browseEndpoint": {
+                          "browseId": "UCpFgmZm65yOU5X-hmWkWjuw"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "description": {
+              "descriptionPreviewViewModel": {
+                "description": {
+                  "content": "Mrs. GREEN APPLE Official YouTube Channel"
+                },
+                "rendererContext": {
+                  "commandContext": {
+                    "onTap": {
+                      "innertubeCommand": {
+                        "browseEndpoint": {
+                          "browseId": "UCpFgmZm65yOU5X-hmWkWjuw"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "rendererContext": {
+              "commandContext": {
+                "onTap": {
+                  "innertubeCommand": {
+                    "browseEndpoint": {
+                      "browseId": "UCpFgmZm65yOU5X-hmWkWjuw"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "rendererContext": {
+          "commandContext": {
+            "onTap": {
+              "innertubeCommand": {
+                "browseEndpoint": {
+                  "browseId": "UCpFgmZm65yOU5X-hmWkWjuw"
+                }
+              }
+            }
+          }
+        },
+        "contents": [
+          {
+            "horizontalShelfViewModel": {
+              "items": [
+                {
+                  "lockupViewModel": {
+                    "contentImage": {
+                      "collectionThumbnailViewModel": {
+                        "primaryThumbnail": {
+                          "thumbnailViewModel": {
+                            "image": {
+                              "sources": [
+                                {
+                                  "url": "https://i.ytimg.com/vi/QjrkrVmC-8M/hq720.jpg",
+                                  "width": 360,
+                                  "height": 202
+                                },
+                                {
+                                  "url": "https://i.ytimg.com/vi/QjrkrVmC-8M/hq720.jpg",
+                                  "width": 720,
+                                  "height": 404
+                                }
+                              ]
+                            },
+                            "overlays": [
+                              {
+                                "thumbnailOverlayBadgeViewModel": {
+                                  "thumbnailBadges": [
+                                    {
+                                      "thumbnailBadgeViewModel": {
+                                        "text": "ミックスリスト"
+                                      }
+                                    }
+                                  ]
+                                }
+                              },
+                              {}
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "metadata": {
+                      "lockupMetadataViewModel": {
+                        "title": {
+                          "content": "ミックスリスト - Mrs. GREEN APPLE"
+                        },
+                        "metadata": {
+                          "contentMetadataViewModel": {
+                            "metadataRows": [
+                              {
+                                "metadataParts": [
+                                  {
+                                    "text": {
+                                      "content": "YouTube"
+                                    }
+                                  },
+                                  {
+                                    "text": {
+                                      "content": "プレイリスト"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "contentId": "RDEMX34fctbVSPWQp64-WXPGCQ",
+                    "contentType": "LOCKUP_CONTENT_TYPE_PLAYLIST",
+                    "rendererContext": {
+                      "commandContext": {
+                        "onTap": {
+                          "innertubeCommand": {
+                            "watchEndpoint": {
+                              "videoId": "QjrkrVmC-8M",
+                              "playlistId": "RDEMX34fctbVSPWQp64-WXPGCQ"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "lockupViewModel": {
+                    "contentImage": {
+                      "thumbnailViewModel": {
+                        "image": {
+                          "sources": [
+                            {
+                              "url": "https://i.ytimg.com/vi/wfCcs0vLysk/hq720.jpg",
+                              "width": 360,
+                              "height": 202
+                            },
+                            {
+                              "url": "https://i.ytimg.com/vi/wfCcs0vLysk/hq720.jpg",
+                              "width": 720,
+                              "height": 404
+                            }
+                          ]
+                        },
+                        "overlays": [
+                          {
+                            "thumbnailBottomOverlayViewModel": {
+                              "badges": [
+                                {
+                                  "thumbnailBadgeViewModel": {
+                                    "text": "3:42",
+                                    "rendererContext": {}
+                                  }
+                                }
+                              ]
+                            }
+                          },
+                          {}
+                        ]
+                      }
+                    },
+                    "metadata": {
+                      "lockupMetadataViewModel": {
+                        "title": {
+                          "content": "Mrs. GREEN APPLE - インフェルノ（Inferno）"
+                        },
+                        "metadata": {
+                          "contentMetadataViewModel": {
+                            "metadataRows": [
+                              {
+                                "metadataParts": [
+                                  {
+                                    "text": {
+                                      "content": "Mrs. GREEN APPLE",
+                                      "commandRuns": [
+                                        {
+                                          "onTap": {
+                                            "innertubeCommand": {
+                                              "browseEndpoint": {
+                                                "browseId": "UCpFgmZm65yOU5X-hmWkWjuw"
+                                              }
+                                            }
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  {
+                                    "text": {
+                                      "content": "3.7億回視聴"
+                                    }
+                                  },
+                                  {
+                                    "text": {
+                                      "content": "7 年前"
+                                    }
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "contentId": "wfCcs0vLysk",
+                    "contentType": "LOCKUP_CONTENT_TYPE_VIDEO",
+                    "rendererContext": {
+                      "commandContext": {
+                        "onTap": {
+                          "innertubeCommand": {
+                            "watchEndpoint": {
+                              "videoId": "wfCcs0vLysk",
+                              "playlistId": "RDwfCcs0vLysk"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "videoRenderer": {
+        "videoId": "SWzfm9PED6s",
+        "thumbnail": {
+          "thumbnails": [
+            {
+              "url": "https://i.ytimg.com/vi/SWzfm9PED6s/hq720.jpg",
+              "width": 360,
+              "height": 202
+            },
+            {
+              "url": "https://i.ytimg.com/vi/SWzfm9PED6s/hq720.jpg",
+              "width": 720,
+              "height": 404
+            }
+          ]
+        },
+        "title": {
+          "runs": [
+            {
+              "text": "Mrs. GREEN APPLE「シンデレラ」Official Music Video"
+            }
+          ]
+        },
+        "longBylineText": {
+          "runs": [
+            {
+              "text": "Mrs. GREEN APPLE",
+              "navigationEndpoint": {
+                "browseEndpoint": {
+                  "browseId": "UCpFgmZm65yOU5X-hmWkWjuw"
+                }
+              }
+            }
+          ]
+        },
+        "publishedTimeText": {
+          "simpleText": "1 日前"
+        },
+        "lengthText": {
+          "simpleText": "4:51"
+        },
+        "viewCountText": {
+          "simpleText": "3,190,489回視聴"
+        },
+        "navigationEndpoint": {
+          "watchEndpoint": {
+            "videoId": "SWzfm9PED6s",
+            "playlistId": "RDSWzfm9PED6s"
+          }
+        },
+        "badges": [
+          {
+            "metadataBadgeRenderer": {
+              "label": "新着"
+            }
+          },
+          {
+            "metadataBadgeRenderer": {
+              "label": "4K"
+            }
+          }
+        ],
+        "ownerBadges": [
+          {
+            "metadataBadgeRenderer": {
+              "tooltip": "公式アーティスト チャンネル"
+            }
+          }
+        ],
+        "ownerText": {
+          "runs": [
+            {
+              "text": "Mrs. GREEN APPLE",
+              "navigationEndpoint": {
+                "browseEndpoint": {
+                  "browseId": "UCpFgmZm65yOU5X-hmWkWjuw"
+                }
+              }
+            }
+          ]
+        },
+        "shortBylineText": {
+          "runs": [
+            {
+              "text": "Mrs. GREEN APPLE",
+              "navigationEndpoint": {
+                "browseEndpoint": {
+                  "browseId": "UCpFgmZm65yOU5X-hmWkWjuw"
+                }
+              }
+            }
+          ]
+        },
+        "shortViewCountText": {
+          "simpleText": "319万回視聴"
+        },
+        "avatar": {
+          "decoratedAvatarViewModel": {
+            "avatar": {
+              "avatarViewModel": {
+                "image": {
+                  "sources": [
+                    {
+                      "url": "https://example.test/avatar.jpg",
+                      "width": 68,
+                      "height": 68
+                    }
+                  ]
+                }
+              }
+            },
+            "rendererContext": {
+              "commandContext": {
+                "onTap": {
+                  "innertubeCommand": {
+                    "browseEndpoint": {
+                      "browseId": "UCpFgmZm65yOU5X-hmWkWjuw"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "shortsLockupViewModel": {
+        "onTap": {
+          "innertubeCommand": {
+            "reelWatchEndpoint": {
+              "videoId": "xFCfn-fXm7o",
+              "thumbnail": {
+                "thumbnails": [
+                  {
+                    "url": "https://i.ytimg.com/vi/xFCfn-fXm7o/frame0.jpg",
+                    "width": 1080,
+                    "height": 1920
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "overlayMetadata": {
+          "primaryText": {
+            "content": "🌼👀🌼🌼🌼🌼🌼共犯 MV⁡🌼🌼🌼🌼👀🌼🌼⁡Mrs. GREEN APPLE 6thオリジナルフルアルバム『POPS』収録曲 ⁡#ミセス共犯 #ミセスPOPS"
+          },
+          "secondaryText": {
+            "content": "22万回視聴"
+          }
+        },
+        "thumbnailViewModel": {
+          "thumbnailViewModel": {
+            "image": {
+              "sources": [
+                {
+                  "url": "https://i.ytimg.com/vi/xFCfn-fXm7o/oardefault.jpg",
+                  "width": 405,
+                  "height": 720
+                },
+                {
+                  "url": "https://i.ytimg.com/vi/xFCfn-fXm7o/oardefault.jpg",
+                  "width": 405,
+                  "height": 608
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "lockupViewModel": {
+        "contentImage": {
+          "collectionThumbnailViewModel": {
+            "primaryThumbnail": {
+              "thumbnailViewModel": {
+                "image": {
+                  "sources": [
+                    {
+                      "url": "https://i.ytimg.com/vi/ovhB2g13uPk/hq720.jpg",
+                      "width": 360,
+                      "height": 202
+                    },
+                    {
+                      "url": "https://i.ytimg.com/vi/ovhB2g13uPk/hq720.jpg",
+                      "width": 720,
+                      "height": 404
+                    }
+                  ]
+                },
+                "overlays": [
+                  {
+                    "thumbnailBottomOverlayViewModel": {
+                      "badges": [
+                        {
+                          "thumbnailBadgeViewModel": {
+                            "text": "ステーション"
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {}
+                ]
+              }
+            }
+          }
+        },
+        "metadata": {
+          "lockupMetadataViewModel": {
+            "title": {
+              "content": "MGA POPS STATION"
+            },
+            "image": {
+              "decoratedAvatarViewModel": {
+                "avatar": {
+                  "avatarViewModel": {
+                    "image": {
+                      "sources": [
+                        {
+                          "url": "https://example.test/avatar.jpg",
+                          "width": 68,
+                          "height": 68
+                        }
+                      ]
+                    }
+                  }
+                },
+                "rendererContext": {
+                  "commandContext": {
+                    "onTap": {
+                      "innertubeCommand": {
+                        "browseEndpoint": {
+                          "browseId": "UCpFgmZm65yOU5X-hmWkWjuw"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "metadata": {
+              "contentMetadataViewModel": {
+                "metadataRows": [
+                  {
+                    "metadataParts": [
+                      {
+                        "avatarStack": {
+                          "avatarStackViewModel": {
+                            "avatars": [
+                              {
+                                "decoratedAvatarViewModel": {
+                                  "avatar": {
+                                    "avatarViewModel": {
+                                      "image": {
+                                        "sources": [
+                                          {
+                                            "url": "https://example.test/avatar.jpg",
+                                            "width": 68,
+                                            "height": 68
+                                          }
+                                        ]
+                                      }
+                                    }
+                                  },
+                                  "rendererContext": {
+                                    "commandContext": {
+                                      "onTap": {
+                                        "innertubeCommand": {
+                                          "browseEndpoint": {
+                                            "browseId": "UCpFgmZm65yOU5X-hmWkWjuw"
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            ],
+                            "text": {
+                              "content": "Mrs. GREEN APPLE",
+                              "commandRuns": [
+                                {
+                                  "onTap": {
+                                    "innertubeCommand": {
+                                      "browseEndpoint": {
+                                        "browseId": "UCpFgmZm65yOU5X-hmWkWjuw"
+                                      }
+                                    }
+                                  }
+                                }
+                              ],
+                              "attachmentRuns": [
+                                {
+                                  "element": {
+                                    "type": {
+                                      "imageType": {
+                                        "image": {
+                                          "sources": [
+                                            {
+                                              "clientResource": {
+                                                "imageName": "AUDIO_BADGE"
+                                              },
+                                              "width": 14,
+                                              "height": 14
+                                            }
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "metadataParts": [
+                      {
+                        "text": {
+                          "content": "508 人が視聴中"
+                        }
+                      }
+                    ]
+                  },
+                  {},
+                  {
+                    "metadataParts": [
+                      {
+                        "text": {
+                          "content": "Mrs. GREEN APPLE６枚目のオリジナルフルアルバム『POPS』発売を記念して、 「MGA POPS STATION」開設！   みんな ..."
+                        }
+                      }
+                    ],
+                    "onTap": {
+                      "innertubeCommand": {
+                        "watchEndpoint": {
+                          "videoId": "ovhB2g13uPk"
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "contentId": "ovhB2g13uPk",
+        "contentType": "LOCKUP_CONTENT_TYPE_STATION",
+        "rendererContext": {
+          "commandContext": {
+            "onTap": {
+              "innertubeCommand": {
+                "watchEndpoint": {
+                  "videoId": "ovhB2g13uPk"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "continuationItemRenderer": {
+        "continuationEndpoint": {
+          "continuationCommand": {
+            "token": "next-page"
+          }
+        }
+      }
+    }
+  ]
+}

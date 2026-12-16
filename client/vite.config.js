@@ -1,23 +1,19 @@
-//これ要らんくね？
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
-import path from "path";
+import { fileURLToPath } from "node:url";
+import { faviconPlugin } from "./scripts/vite/faviconPlugin.js";
 
 export default defineConfig({
-  plugins: [vue()],
+  plugins: [vue(), faviconPlugin()],
   resolve: {
     alias: {
-      "@": path.resolve(__dirname, "src"),
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
     },
   },
-  base: "/", 
   server: {
-    allowedHosts: ["tpj4gl-5173.csb.app"],
     proxy: {
-      "/api": {
-        target: "http://localhost:5000",
-        changeOrigin: true,
-      },
+      "/api": "http://127.0.0.1:3000",
+      "/health": "http://127.0.0.1:3000",
     },
   },
 });

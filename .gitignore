@@ -1,4 +1,7 @@
-client/node_modules
-node_modules
-client/dist
-bin/yt-dlp
+node_modules/
+client/dist/
+bin/
+.env*
+*.log
+cookies*.txt
+*.pem
